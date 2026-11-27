@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 260" preserveAspectRatio="none">
+  <title>Illustrative time-series forecast: training and prediction intervals</title>
+  <desc>A schematic, not experimental data. The observed history is shown in gray. After the forecast boundary, gray and orange lines represent reference and predicted trajectories.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#020912"/>
+      <stop offset="100%" stop-color="#06111b"/>
+    </linearGradient>
+    <filter id="glowOrange" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowGray" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="predZone"><rect x="560" y="0" width="840" height="260"/></clipPath>
+  </defs>
+  <rect width="1400" height="260" fill="url(#bg)"/>
+  <!-- Separate the two intervals using a subtle warm tint; preserve the v3 curves. -->
+  <rect x="560" y="0" width="840" height="260" fill="#e8a465" opacity="0.065"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" letter-spacing="1.4" text-anchor="middle">
+    <text x="425" y="46" fill="#bcc8d1">TRAINING</text>
+    <text x="910" y="46" fill="#f0b477">PREDICTION</text>
+  </g>
+  <g opacity="0.18" stroke="#7f8c98" stroke-width="1">
+    <line x1="0" y1="32" x2="1400" y2="32"/>
+    <line x1="0" y1="228" x2="1400" y2="228"/>
+    <line x1="40" y1="0" x2="40" y2="260"/>
+  </g>
+  <g opacity="0.92" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- observed history -->
+    <path d="M 40 155
+             C 82 120, 124 120, 166 155
+             S 250 190, 292 155
+             S 376 120, 418 155
+             S 502 190, 544 155"
+          stroke="#95a3af" stroke-width="3" filter="url(#glowGray)"/>
+    <!-- split -->
+    <line x1="560" y1="24" x2="560" y2="236" stroke="#c6cfd7" stroke-width="3.2" stroke-dasharray="7 5" opacity="0.95"/>
+    <!-- ground truth future -->
+    <path d="M 560 142
+             C 606 86, 648 94, 696 142
+             S 790 198, 836 142
+             S 930 82, 978 136
+             S 1070 200, 1118 144
+             S 1212 84, 1260 136
+             S 1338 188, 1380 158"
+          stroke="#8d98a3" stroke-width="3" filter="url(#glowGray)" opacity="0.9"/>
+    <!-- prediction future -->
+    <path d="M 560 142
+             C 608 84, 648 92, 696 140
+             S 788 200, 836 141
+             S 930 80, 978 133
+             S 1072 202, 1118 145
+             S 1214 82, 1262 134
+             S 1340 190, 1378 150"
+          stroke="#f0b477" stroke-width="4" filter="url(#glowOrange)"/>
+  </g>
+</svg>
