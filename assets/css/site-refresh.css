@@ -147,3 +147,14 @@ p + p { margin-top: 1em; }
   .panel-art-learning { background: #06111b; }
   .panel-art-learning img, .detail-art.panel-art-learning img { object-fit: contain; }
 }
+
+/* Full-viewport homepage introduction; research starts below the fold. */
+.home-page .site-header { position: absolute; inset: 0 0 auto; }
+.home-page .hero {
+  min-height: calc(100vh + var(--cut));
+  min-height: calc(100svh + var(--cut));
+  padding-block: 5rem calc(5rem + var(--cut));
+}
+@media (max-width: 700px) {
+  .home-page .home-hero-bg { height: 100vh; height: 100svh; }
+}
