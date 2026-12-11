@@ -27,7 +27,8 @@ p + p { margin-top: 1em; }
 .skip-link { position: fixed; z-index: 100; top: .5rem; left: .5rem; transform: translateY(-180%); padding: .5rem 1rem; background: white; }
 .skip-link:focus { transform: translateY(0); }
 .eyebrow { font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 650; }
-.site-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1.1rem var(--side); }
+.site-header { position: relative; z-index: 5; display: flex; align-items: center; justify-content: flex-end; gap: 1.2rem; padding: 1.1rem var(--side); }
+.site-header > .brand, .top-nav > .desktop-link { display: none; }
 .brand { font-size: .86rem; font-weight: 700; letter-spacing: .065em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
 .brand span { font-weight: 400; opacity: .74; }
 .top-nav { display: flex; gap: 1.4rem; align-items: center; font-size: .82rem; font-weight: 550; }
