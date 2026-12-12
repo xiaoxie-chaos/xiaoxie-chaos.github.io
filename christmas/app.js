@@ -211,8 +211,8 @@ bus.on("ui:toast", ({ msg, dur }) => showToast(msg, dur));
 /* ============================================================
    一·五、题字（To: xxx）—— 编辑 / 自适应字号 / 本地保存
    ============================================================ */
-const DEDICATION_KEY = "xmas-dedication-v1";
-let dedicationText = "亲爱的";
+const DEDICATION_KEY = "xmas-dedication-anqi-v1";
+let dedicationText = "安琪";
 
 // 依据字数与中文占比计算合适的字号，保证长文本不会撑破容器或遮挡圣诞树
 function fitName(el, text) {
@@ -288,8 +288,8 @@ window.addEventListener("resize", () => {
 
 // 初始化：读取本地保存的题字
 (() => {
-  let saved = "亲爱的";
-  try { saved = localStorage.getItem(DEDICATION_KEY) ?? "亲爱的"; } catch (e) { /* 忽略 */ }
+  let saved = "安琪";
+  try { saved = localStorage.getItem(DEDICATION_KEY) ?? "安琪"; } catch (e) { /* 忽略 */ }
   applyDedication(saved);
 })();
 
@@ -814,26 +814,7 @@ const VIEWER_SHOW_MS = 3000;   // 大图展示多久后自动关闭
    ============================================================ */
 // 小众、简洁、克制的高级短句（中文 + 一句英文落款）
 const WISHES = [
-  ["愿你所念，皆有回响", "may it echo back"],
-  ["山高水长，后会有期", "until we meet again"],
-  ["愿你被这世界温柔以待", "be gentle with you"],
-  ["所爱隔山海，山海皆可平", "love can move mountains"],
-  ["万物皆有裂痕，那是光照进来的地方", "the light gets in"],
-  ["且将新火试新茶，诗酒趁年华", "while we still can"],
-  ["愿你的孤独，都有星光作伴", "stars keep you company"],
-  ["慢慢来，好戏都在烟火里", "good things take time"],
-  ["你奔赴山海，我守着星光", "i keep the lights"],
-  ["人间值得，你也值得", "you are worth it too"],
-  ["愿风雪之后，皆是坦途", "smooth roads ahead"],
-  ["把日子过成诗，把心事酿成酒", "live it like a poem"],
-  ["星河滚烫，你是人间理想", "you are the ideal"],
-  ["愿你历尽千帆，归来仍是少年", "stay young at heart"],
-  ["所有相遇，都是久别重逢", "a long awaited reunion"],
-  ["心有猛虎，细嗅蔷薇", "in the quiet, strength"],
-  ["愿你手中有光，眼里有海", "light in hand, sea in eyes"],
-  ["岁月悠长，星光为伴", "spanned by starlight"],
-  ["若你决定灿烂，山无遮海无拦", "go, and be brilliant"],
-  ["此去经年，愿你平安喜乐", "peace be with you"],
+  ["祝你开心，不止现在", "—— 谢潇"],
 ];
 
 function showWishQuote() {
